@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Коваленко Марина Олександрівна</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff5f8;
+            color: #51434a;
+        }
+
+        header {
+            background-color: #f5c6d5;
+            color: #62404e;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: #f9dce5;
+            text-align: center;
+            padding: 17px;
+        }
+
+        nav a {
+            color: #714c5b;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #c45d83;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .profile {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 3px 12px #eed5de;
+        }
+
+        .photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f5c6d5;
+            flex-shrink: 0;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-top: 22px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #eed5de;
+        }
+
+        h2 {
+            color: #bd718d;
+            border-bottom: 2px solid #f7dce5;
+            padding-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #f3bfd0;
+            color: #704657;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #eaa4bb;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: #f5c6d5;
+            color: #62404e;
+            text-align: center;
+            padding: 22px;
+            margin-top: 35px;
+        }
+
+        .news-date {
+            color: #bd8298;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Особиста сторінка викладача</h1>
+    <p>Університет | Кафедра комп'ютерних наук</p>
+</header>
+
+<nav>
+    <a href="#about">Про викладача</a>
+    <a href="#subjects">Дисципліни</a>
+    <a href="#science">Наукова діяльність</a>
+    <a href="#news">Новини</a>
+    <a href="#contacts">Контакти</a>
+</nav>
+
+<div class="container">
+
+    <div class="profile">
+
+        <img src="teacher.png"
+             alt="Фото викладачки"
+             class="photo">
+
+        <div>
+            <h2>Коваленко Марина Олександрівна</h2>
+
+            <p>Доцент кафедри комп'ютерних наук</p>
+
+            <p>Кандидат технічних наук</p>
+
+            <p>Стаж роботи: 12 років</p>
+        </div>
+
+    </div>
+
+    <section id="about">
+
+        <h2>Про викладача</h2>
+
+        <p>
+            Коваленко Марина Олександрівна — доцент кафедри
+            комп'ютерних наук. Закінчила університет за
+            спеціальністю «Комп'ютерні науки».
+        </p>
+
+        <p>
+            Має 12 років досвіду викладацької та наукової
+            діяльності. Основні наукові інтереси:
+            штучний інтелект, аналіз даних та інформаційні системи.
+        </p>
+
+    </section>
+
+    <section id="subjects">
+
+        <h2>Навчальні дисципліни</h2>
+
+        <ul>
+            <li>Основи програмування</li>
+            <li>Бази даних та інформаційні системи</li>
+            <li>Аналіз даних</li>
+            <li>Інтелектуальний аналіз даних</li>
+            <li>Вебтехнології</li>
+        </ul>
+
+        <a href="materials.html" class="button">
+            Отримати навчальні матеріали
+        </a>
+
+    </section>
+
+    <section id="science">
+
+        <h2>Наукова діяльність</h2>
+
+        <p>Основні напрями наукової діяльності:</p>
+
+        <ul>
+            <li>Використання штучного інтелекту в освіті.</li>
+            <li>Методи аналізу та обробки даних.</li>
+            <li>Розробка сучасних інформаційних систем.</li>
+        </ul>
+
+        <p>Наукові публікації:</p>
+
+        <ul>
+            <li>Сучасні методи аналізу даних в інформаційних системах.</li>
+            <li>Використання штучного інтелекту в освіті.</li>
+            <li>Перспективи розвитку інтелектуальних систем.</li>
+        </ul>
+
+    </section>
+
+    <section id="news">
+
+        <h2>Новини та оголошення</h2>
+
+        <p>
+            <span class="news-date">25 листопада:</span>
+            оновлено навчальні матеріали до практичних занять.
+        </p>
+
+        <p>
+            <span class="news-date">20 листопада:</span>
+            опубліковано графік консультацій.
+        </p>
+
+        <p>
+            <span class="news-date">15 листопада:</span>
+            запрошення студентів до наукової конференції.
+        </p>
+
+    </section>
+
+    <section id="contacts">
+
+        <h2>Контакти</h2>
+
+        <p><b>Кафедра:</b> комп'ютерних наук</p>
+
+        <p><b>Кабінет:</b> 305</p>
+
+        <p>
+            <b>Електронна пошта:</b>
+            m.kovalenko@example.com
+        </p>
+
+        <p>
+            <b>Години консультацій:</b>
+            вівторок та четвер, 14:00–16:00
+        </p>
+
+     
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 Коваленко Марина Олександрівна</p>
+    <p>Кафедра комп'ютерних наук</p>
+</footer>
+
+</body>
+</html>
