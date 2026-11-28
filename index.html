@@ -204,7 +204,9 @@
         <a href="materials.html" class="button">
             Отримати навчальні матеріали
         </a>
-
+<button onclick="startDOMNavigation()">
+    Переглянути DOM-дерево
+</button>
     </section>
 
     <section id="science">
@@ -277,6 +279,90 @@
     <p>© 2026 Коваленко Марина Олександрівна</p>
     <p>Кафедра комп'ютерних наук</p>
 </footer>
+<script>
+function showDOMNode(nodes, index, callback) {
+    const node = nodes[index];
 
+    // Отримуємо назву та текст поточного вузла
+    const nodeName = node.tagName.toLowerCase();
+    const nodeText = (node.innerText || node.alt || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .slice(0, 120);
+
+    alert(
+        "Вузол " + (index + 1) + " з " + nodes.length +
+        "\nНазва: " + nodeName +
+        "\nВміст: " + (nodeText || "Без текстового вмісту")
+    );
+
+    // Якщо це останній вузол
+    if (index === nodes.length - 1) {
+        if (index === 0) {
+            alert("Перегляд завершено!");
+            callback(null);
+            return;
+        }
+
+        const back = confirm(
+            "Це останній вузол.\n" +
+            "Натисніть OK, щоб повернутися назад, або Скасувати, щоб завершити."
+        );
+
+        callback(back ? index - 1 : null);
+        return;
+    }
+
+    // Якщо це перший вузол
+    if (index === 0) {
+        const next = confirm(
+            "Перейти до наступного вузла?\n" +
+            "Натисніть OK для продовження або Скасувати для завершення."
+        );
+
+        callback(next ? index + 1 : null);
+        return;
+    }
+
+    // Для всіх інших вузлів
+    const next = confirm(
+        "Перейти до наступного вузла?\n" +
+        "Натисніть OK для продовження або Скасувати, щоб повернутися назад."
+    );
+
+    callback(next ? index + 1 : index - 1);
+}
+
+function startDOMNavigation() {
+    // Отримуємо всі HTML-вузли сторінки
+    const nodes = Array.from(
+        document.body.querySelectorAll("*")
+    ).filter(node =>
+        node.tagName !== "SCRIPT" &&
+        node.tagName !== "STYLE"
+    );
+
+    if (nodes.length === 0) {
+        alert("На сторінці не знайдено вузлів DOM.");
+        return;
+    }
+
+    // Функція переходу між вузлами
+    function navigate(index) {
+        if (index === null) {
+            alert("Перегляд DOM-дерева завершено!");
+            return;
+        }
+
+        // Передаємо callback для наступного переходу
+        showDOMNode(nodes, index, function(nextIndex) {
+            navigate(nextIndex);
+        });
+    }
+
+    // Починаємо з першого вузла
+    navigate(0);
+}
+</script>
 </body>
 </html>
